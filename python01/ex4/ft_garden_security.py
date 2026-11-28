@@ -1,25 +1,50 @@
 class Plant:
-    def __init__(self, name, weight):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self._weight = weight
+        self._height = 0.0
+        self._age = 0
+        if height >= 0:
+            self._height = height
+        if age >= 0:
+            self._age = age
 
-    def get_weight(self):
-        return self._weight
+    def get_height(self) -> float:
+        return self._height
 
-    def set_weight(self, weight):
-        if weight < 0:
-            print(f"{self.name}: Error, weight can't be negative")
-            print("Weight update rejected")
+    def get_age(self) -> int:
+        return self._age
+
+    def set_height(self, height: float) -> None:
+        if height < 0:
+            print(f"{self.name}: Error, height can't be negative")
+            print("Height update rejected")
         else:
-            self._weight = weight
-            print(f"Weight updated: {weight}kg")
+            self._height = height
+            print(f"Height updated: {height}cm")
 
-    def show(self):
-        print(f"{self.name}: {self._weight}kg")
+    def set_age(self, age: int) -> None:
+        if age < 0:
+            print(f"{self.name}: Error, age can't be negative")
+            print("Age update rejected")
+        else:
+            self._age = age
+            print(f"Age updated: {age} days")
+
+    def show(self) -> None:
+        print(f"{self.name}: {float(self._height)}cm, {self._age} days old")
 
 
-rose = Plant("Rose", 10.0)
-rose.show()
-rose.set_weight(15)
-rose.set_weight(-3)
-rose.show()
+if __name__ == "__main__":
+    print("=== Garden Security System ===")
+    rose = Plant("Rose", 15.0, 10)
+    print("Plant created: ", end="")
+    rose.show()
+    print()
+    rose.set_height(25)
+    rose.set_age(30)
+    print()
+    rose.set_height(-5)
+    rose.set_age(-2)
+    print()
+    print("Current state: ", end="")
+    rose.show()
