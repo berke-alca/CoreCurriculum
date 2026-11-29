@@ -7,6 +7,26 @@ class Plant:
             self._height = height
         if age >= 0:
             self._age = age
+        self._stats = Plant.Stats()
+
+    class Stats:
+        def __init__(self) -> None:
+            self._grow = 0
+            self._age = 0
+            self._show = 0
+
+        def add_grow(self) -> None:
+            self._grow += 1
+
+        def add_age(self) -> None:
+            self._age += 1
+
+        def add_show(self) -> None:
+            self._show += 1
+
+        def display(self) -> None:
+            print(f"Stats: {self._grow} grow, {self._age} age, "
+                  f"{self._show} show")
 
     def get_height(self) -> float:
         return self._height
@@ -31,12 +51,15 @@ class Plant:
             print(f"Age updated: {age} days")
 
     def show(self) -> None:
+        self._stats.add_show()
         print(f"{self.name}: {float(self._height)}cm, {self._age} days old")
 
     def grow(self) -> None:
+        self._stats.add_grow()
         self._height = round(self._height + 2.1, 1)
 
     def age(self) -> None:
+        self._stats.add_age()
         self._age += 1
 
     @staticmethod
@@ -45,6 +68,10 @@ class Plant:
             return True
         else:
             return False
+
+    @classmethod
+    def empty_object(cls) -> "Plant":
+        return cls("Unknown plant", 0.0, 0)
 
 
 class Flower(Plant):
@@ -64,6 +91,21 @@ class Flower(Plant):
             print(f" {self.name} is blooming beautifully!")
         else:
             print(f" {self.name} has not bloomed yet")
+
+
+class Seed(Flower):
+    def __init__(self, name: str, height: float, age: int,
+                 color: str) -> None:
+        super().__init__(name, height, age, color)
+        self.seeds = 0
+
+    def bloom(self) -> None:
+        super().bloom()
+        self.seeds = 42
+
+    def show(self) -> None:
+        super().show()
+        print(f" Seeds: {self.seeds}")
 
 
 class Tree(Plant):
@@ -98,3 +140,12 @@ class Vegetable(Plant):
         print(f" Nutritional value: {self.nutritional_value}")
 
 
+seed = Seed("rose", 2, 3, "red")
+seed.show()
+seed.bloom()
+seed.show()
+
+
+unknown = Plant.empty_object()
+unknown.show()
+unknown._stats.display()
