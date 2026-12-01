@@ -27,7 +27,7 @@ CoreCurriculum/
 | [push_swap](./push_swap) | Sorts a list of integers using two stacks and a limited set of operations, in as few moves as possible | ✅ Completed |
 | [python00](./python00) | First Python module: the basics of the language, from syntax and data types to functions | ✅ Completed |
 | [python01](./python01) | Second Python module: object-oriented programming with classes, built around a small garden simulation | ✅ Completed |
-| python02 | Third Python module, building on the object-oriented basics from python01 | 🔄 In progress |
+| [python02](./python02) | Third Python module, building on the object-oriented basics from python01 | 🔄 In progress |
 
 ## Before the Core Curriculum
 
