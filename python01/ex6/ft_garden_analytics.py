@@ -140,12 +140,11 @@ class Vegetable(Plant):
         print(f" Nutritional value: {self.nutritional_value}")
 
 
-seed = Seed("rose", 2, 3, "red")
-seed.show()
-seed.bloom()
-seed.show()
-
-
-unknown = Plant.empty_object()
-unknown.show()
-unknown._stats.display()
+if __name__ == "__main__":
+    seed = Seed("rose", 2, 3, "red")
+    seed.show()
+    seed.bloom()
+    seed.show()
+    unknown = Plant.empty_object()
+    unknown.show()
+    unknown._stats.display()

@@ -1,5 +1,5 @@
 class Plant:
-    def __init__(self, name, height: float, age):
+    def __init__(self, name, height, age):
         self.name = name
         self.height = height
         self.days = age
@@ -7,7 +7,7 @@ class Plant:
 
     def grow(self):
         self.height += 0.8
-        self.growthWeek += 0.8
+        self.growthWeek += 0.800
 
     def age(self):
         self.days += 1
@@ -17,7 +17,7 @@ class Plant:
 
 
 print("=== Garden Plant Growth ===")
-berkesPflanze = Plant("Rose", 25.0, 30)
+berkesPflanze = Plant("Rose", 25, 30)
 berkesPflanze.show()
 for a in range(1, 8):
     print(f"=== Day {a} ===")
