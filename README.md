@@ -15,7 +15,8 @@ CoreCurriculum/
 ├── ft_printf/       my own printf
 ├── push_swap/       sorting with two stacks
 ├── python00/        first steps in Python
-└── python01/        object-oriented Python
+├── python01/        object-oriented Python
+└── python02/        third Python module
 ```
 
 | Project | Description | Status |
@@ -25,7 +26,8 @@ CoreCurriculum/
 | [ft_printf](./ft_printf) | Reimplementation of `printf` with variadic arguments | ✅ Completed |
 | [push_swap](./push_swap) | Sorts a list of integers using two stacks and a limited set of operations, in as few moves as possible | ✅ Completed |
 | [python00](./python00) | First Python module: the basics of the language, from syntax and data types to functions | ✅ Completed |
-| [python01](./python01) | Second Python module: object-oriented programming with classes, built around a small garden simulation | 🔄 In progress |
+| [python01](./python01) | Second Python module: object-oriented programming with classes, built around a small garden simulation | ✅ Completed |
+| python02 | Third Python module, building on the object-oriented basics from python01 | 🔄 In progress |
 
 ## Before the Core Curriculum
 
