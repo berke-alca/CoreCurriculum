@@ -1,13 +1,13 @@
-def input_temperature(temp_str: None) -> int:
+def input_temperature(temp_str: str) -> int:
     value1: int = int(temp_str)
-    if value1 > 40 or value1 < 0:
+    if value1 > 40:
         raise ValueError(f"{value1}°C is too hot for plants (max 40°C)")
     if value1 < 0:
         raise ValueError(f"{value1}°C is too cold for plants (min 0°C)")
     return value1
 
 
-def test_temperature() -> int:
+def test_temperature() -> None:
     print("=== Garden Temperature Checker ===\n")
     data = "25"
     print(f"Input data is '{data}'")
@@ -38,7 +38,6 @@ def test_temperature() -> int:
     except ValueError as error:
         print(f"Caught input_temperature error: {error}\n")
     print("All tests completed - program didn't crash!")
-    return value
 
 
 if __name__ == "__main__":

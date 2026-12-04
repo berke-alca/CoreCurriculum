@@ -1,4 +1,4 @@
-def garden_operations(operation_number) -> None:
+def garden_operations(operation_number: int) -> None:
     if operation_number == 0:
         int("abc")
     if operation_number == 1:
@@ -13,8 +13,8 @@ def garden_operations(operation_number) -> None:
         return
 
 
-def test_error_types():
-    print("=== Garden Error Types Demo ===\n")
+def test_error_types() -> None:
+    print("=== Garden Error Types Demo ===")
     data = 0
     while data <= 4:
         try:
@@ -23,19 +23,16 @@ def test_error_types():
             print("Operation completed successfully\n")
             data += 1
         except ValueError as error:
-            print(f"Caught ValueError: {error}\n")
+            print(f"Caught ValueError: {error}")
             data += 1
         except ZeroDivisionError as error:
-            print(f"Caught ZeroDivisionError: {error}\n")
+            print(f"Caught ZeroDivisionError: {error}")
             data += 1
         except FileNotFoundError as error:
-            print(f"Caught FileNotFoundError: {error}\n")
+            print(f"Caught FileNotFoundError: {error}")
             data += 1
         except TypeError as error:
-            print(f"Caught TypeErorr: {error}\n")
-            data += 1
-        except ValueError as error:
-            print(f"{error}\n")
+            print(f"Caught TypeError: {error}")
             data += 1
     print("All error types tested successfully!")
 
