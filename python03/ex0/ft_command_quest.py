@@ -14,3 +14,7 @@ def show_args() -> None:
             counter += 1
         print(f"Total arguments: {total}")
 
+
+print("=== Command Quest ===")
+print(f"Program name: {sys.argv[0]}")
+show_args()
