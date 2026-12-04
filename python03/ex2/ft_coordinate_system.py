@@ -1,3 +1,6 @@
+import math
+
+
 def get_player_pos() -> tuple[float, float, float]:
     valid: bool = False
     x: float = 0.0
@@ -19,5 +22,16 @@ def get_player_pos() -> tuple[float, float, float]:
 if __name__ == "__main__":
     print("=== Game Coordinate System ===")
     print("Get a first set of coordinates")
-    cordinates = get_player_pos
-    print(cordinates)
+    cordinates = get_player_pos()
+    print(f"Got a first tuple: {cordinates}")
+    print(f"It includes: X={cordinates[0]}, Y={cordinates[1]}, "
+          f"Z={cordinates[2]}")
+    dist_center = math.sqrt(cordinates[0] ** 2 + cordinates[1] ** 2
+                            + cordinates[2] ** 2)
+    print(f"Distance to center: {round(dist_center, 4)}")
+    print("Get a second set of coordinates")
+    cordinates2 = get_player_pos()
+    dist_center = math.sqrt((cordinates2[0] - cordinates[0]) ** 2 +
+                            (cordinates2[1] - cordinates[1]) ** 2
+                            + (cordinates2[2] - cordinates[2]) ** 2)
+    print(f"Distance between the 2 sets of coordinates: {dist_center}")
