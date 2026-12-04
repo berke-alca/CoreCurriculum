@@ -22,3 +22,8 @@ def list_create() -> None:
     print(f"High score: {max(scores)}")
     print(f"Low score: {min(scores)}")
     print(f"Score range: {max(scores) - min(scores)}")
+
+
+if __name__ == "__main__":
+    print("=== Player Score Analytics ===")
+    list_create()
