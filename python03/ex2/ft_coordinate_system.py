@@ -10,12 +10,19 @@ def get_player_pos() -> tuple[float, float, float]:
         text = input("Enter new coordinates as floats in format 'x,y,z': ")
         try:
             a, b, c = text.split(',')
-            x = float(a)
-            y = float(b)
-            z = float(c)
-            valid = True
         except ValueError:
             print("Invalid syntax")
+            continue
+        param: str = a
+        try:
+            x = float(a)
+            param = b
+            y = float(b)
+            param = c
+            z = float(c)
+            valid = True
+        except ValueError as e:
+            print(f"Error on parameter '{param}': {e}")
     return (x, y, z)
 
 
@@ -34,4 +41,5 @@ if __name__ == "__main__":
     dist_center = math.sqrt((cordinates2[0] - cordinates[0]) ** 2 +
                             (cordinates2[1] - cordinates[1]) ** 2
                             + (cordinates2[2] - cordinates[2]) ** 2)
-    print(f"Distance between the 2 sets of coordinates: {dist_center}")
+    print(f"Distance between the 2 sets of coordinates:"
+          f" {round(dist_center)}")
