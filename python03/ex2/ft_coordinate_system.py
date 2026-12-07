@@ -42,4 +42,4 @@ if __name__ == "__main__":
                             (cordinates2[1] - cordinates[1]) ** 2
                             + (cordinates2[2] - cordinates[2]) ** 2)
     print(f"Distance between the 2 sets of coordinates:"
-          f" {round(dist_center)}")
+          f" {round(dist_center, 4)}")
