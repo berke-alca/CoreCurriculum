@@ -7,10 +7,15 @@ def parsing():
     i = 1
     while i < len(sys.argv):
         parts = sys.argv[i].split(":")
-        if len(parts) != 2:
-            print("invlide input")
+        if len(parts) != 2 or parts[0] == "":
+            print(f"Error - invalid parameter '{sys.argv[i]}'")
+        elif parts[0] in inventory:
+            print(f"Redundant item '{parts[0]}' - discarding")
         else:
-            inventory[parts[0]] = int(parts[1])
+            try:
+                inventory[parts[0]] = int(parts[1])
+            except ValueError as e:
+                print(f"Quantity error for '{parts[0]}': {e}")
         i += 1
     return inventory
 
@@ -19,6 +24,19 @@ def main() -> None:
     print("=== Inventory System Analysis ===")
     inventory: dict[str, int] = parsing()
     print(f"Got inventory: {inventory}")
+    items = list(inventory.keys())
+    print(f"Item list: {items}")
+    length = len(inventory)
+    summe = sum(inventory.values())
+    print(f"Total quantity of the {length} items: {summe}")
+    i = 0
+    if summe > 0:
+        i = 0
+        while i < length:
+            calc = round(inventory[items[i]] / summe * 100, 1)
+            print(f"Item {items[i]} represents {calc}%")
+            i += 1
 
 
-main()
+if __name__ == "__main__":
+    main()
