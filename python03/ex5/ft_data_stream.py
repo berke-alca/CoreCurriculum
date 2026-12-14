@@ -11,6 +11,15 @@ def gen_event() -> Generator[tuple[str, str], None, None]:
         yield (random.choice(players), random.choice(actions))
 
 
+def consume_event(
+        events: list[tuple[str, str]]
+) -> Generator[tuple[str, str], None, None]:
+    while len(events) > 0:
+        event = random.choice(events)
+        events.remove(event)
+        yield event
+
+
 def main() -> None:
     print("=== Game Data Stream Processor ===")
     gen = gen_event()
@@ -24,7 +33,10 @@ def main() -> None:
     while j < 10:
         list1.append(next(gen))
         j += 1
-    print(f"Built list of 10 events {list1}")
+    print(f"Built list of 10 events: {list1}")
+    for event in consume_event(list1):
+        print(f"Got event from list: {event}")
+        print(f"Remains in list: {list1}")
 
 
 if __name__ == "__main__":
