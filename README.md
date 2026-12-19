@@ -17,7 +17,8 @@ CoreCurriculum/
 ├── python00/        first steps in Python
 ├── python01/        object-oriented Python
 ├── python02/        third Python module
-└── python03/        fourth Python module
+├── python03/        fourth Python module
+└── python05/        virtual environments and packages
 ```
 
 | Project | Description | Status |
@@ -30,6 +31,7 @@ CoreCurriculum/
 | [python01](./python01) | Second Python module: object-oriented programming with classes, built around a small garden simulation | ✅ Completed |
 | [python02](./python02) | Third Python module, building on the object-oriented basics from python01 | ✅ Completed |
 | [python03](./python03) | Fourth Python module: command-line arguments, lists, tuples and sets, with error handling for invalid input | 🔄 In progress |
+| [python05](./python05) | Sixth Python module: virtual environments and package management, starting with a check whether Python runs in an isolated environment | 🔄 In progress |
 
 ## Before the Core Curriculum
 
